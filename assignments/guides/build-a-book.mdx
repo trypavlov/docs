@@ -50,29 +50,47 @@ Answer three questions before you open the filters.
 | Owner Book | The customer success or account owner field | Teams where each person manages named accounts |
 | Segment Book | Segment, plan, region or size | Scaled or pooled teams with no named owner |
 | Lifecycle Book | A date or status, such as renewal within 90 days or onboarding not complete | Work tied to a moment in the customer's life |
-| Named list | A list of accounts you choose {/* review: how a customer builds a named list today */} | A pilot, or a group no attribute describes |
+| Named list | A list of accounts you choose by name. See [A named list of accounts](#a-named-list-of-accounts). | A pilot, or a group no attribute describes |
 
 You can combine them. "Mid-market, owned by Sarah, renewing within 90 days" is a valid Book.
 
-## Build the filter
+## Create the Book
 
 <Steps>
-  <Step title="Open the filters">
-    Go to **Audience** › **Accounts** and open **Filters**.
+  <Step title="Open Books">
+    Go to **Books** and click **Add a Book**.
   </Step>
-  <Step title="Add the first filter">
-    Describe the accounts you want in plain English, or choose **Organization attributes** and pick a field and a value.
+  <Step title="Name it">
+    Use a name that says who's in it, such as "Mid-market renewals, Q1".
   </Step>
-  <Step title="Click away to apply it">
-    The count of matching accounts updates after you click away from the filter.
+  <Step title="Define the audience">
+    Click **Define this Book's audience**. Describe the accounts you want in plain English, or choose a field and a value.
   </Step>
   <Step title="Add filters one at a time">
-    Watch the count after each one. A count that drops to zero, or doesn't move, tells you which filter is wrong.
+    The count of matching accounts updates under the audience. Watch it after each filter. A count that drops to zero, or doesn't move, tells you which filter is wrong.
   </Step>
-  <Step title="Create the Book">
-    When the count matches what you expect, create a Book from the filter and name it.
+  <Step title="Add it">
+    When the count matches what you expect, click **Add and set up**. You can change the audience later in the Book's settings.
   </Step>
 </Steps>
+
+### A named list of accounts
+
+For a pilot, or a group no attribute describes, list the accounts by name.
+
+<Steps>
+  <Step title="Add a filter on the account name">
+    In **Define this Book's audience**, choose the account name field, **equal to**, and the first account's name exactly as it appears in Trig.
+  </Step>
+  <Step title="Add a row for each account">
+    Add one filter per account and switch the join between them from **And** to **Or**, so an account matching any row is in the Book.
+  </Step>
+  <Step title="Check the count">
+    The count should equal the number of accounts on your list. If it's lower, open **Audience** › **Accounts** and check the spelling of the missing names.
+  </Step>
+</Steps>
+
+Keep a named list short. Every account in it has to be added by hand, and new accounts never join it.
 
 ### Relative dates
 
