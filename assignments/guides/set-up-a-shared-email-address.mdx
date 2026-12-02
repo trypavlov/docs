@@ -1,0 +1,71 @@
+---
+title: "Set up a shared email address"
+description: "Send assignment emails from a team address such as sales@, with one queue anyone on your team can approve"
+---
+
+A shared address is an address a team uses together, such as `sales@yourcompany.com` or `support@yourcompany.com`. Assignments can send their emails from it. Those emails wait in the address's own queue, and anyone in your workspace can approve them.
+
+Trig sends as the shared address through one person's Gmail. That person's Gmail must be allowed to send as the address. Everyone else just approves emails in Trig, so nobody else sets anything up in Gmail.
+
+## Before you start
+
+You need:
+
+- A Google Group, or another address your Google Workspace delivers, such as `sales@yourcompany.com`.
+- A Gmail account connected to Trig in **Your emails**. An admin can use the company's Gmail instead.
+
+## Let the group take email from customers
+
+Customers reply to the shared address, so the group has to accept email from people outside your company.
+
+<Steps>
+  <Step title="Open the group in Google Groups">
+    Go to [groups.google.com](https://groups.google.com), open the group and click **Group settings**.
+  </Step>
+  <Step title="Let anyone post">
+    Under **Who can post**, choose **Anyone on the web**. If outside senders can't post, their replies bounce.
+  </Step>
+  <Step title="Optional: turn on Collaborative Inbox">
+    Under **Enable additional Google Groups features**, choose **Collaborative Inbox**. Your team can then assign replies and mark them resolved in Google Groups.
+  </Step>
+</Steps>
+
+## Let your Gmail send as the address
+
+<Steps>
+  <Step title="Open Gmail settings">
+    In the Gmail account connected to Trig, click the gear, then **See all settings**, then **Accounts** (or **Accounts and Import**).
+  </Step>
+  <Step title="Add the address">
+    Under **Send mail as**, click **Add another email address**. Enter the name customers should see and the shared address. Keep **Treat as an alias** ticked, then click **Next step**.
+  </Step>
+  <Step title="Confirm it">
+    Click **Send verification**. Google emails the shared address, and the group passes the email on to its members. Open it and click the link. If it doesn't arrive, look in the group's pending messages.
+  </Step>
+</Steps>
+
+## Add the address in Trig
+
+<Steps>
+  <Step title="Open All emails">
+    Click **All emails** in the side navigation, then **Add shared address**.
+  </Step>
+  <Step title="Enter the address and its name">
+    The name is what customers see the emails from, such as "Acme Sales". Admins can also choose to send from the company's Gmail.
+  </Step>
+  <Step title="Click Add and send test">
+    Trig checks your Gmail can send as the address, then sends you a test email from it. The address is added once the test email goes out.
+  </Step>
+</Steps>
+
+The address then appears in the side navigation under **Emails**, with its own queue.
+
+## Send an assignment's emails from it
+
+On an assignment, an email action has a **Send from** choice. Pick the shared address there. Changing it takes back the action's approval, so approve it again.
+
+## Replies
+
+Customers reply to the shared address, so the group's members get the replies. Trig also keeps each reply on the email it answers, in the shared address's queue. Replies from people in your workspace aren't kept as customer replies.
+
+Trig keeps replies only when the address sends from a person's Gmail, because it reads that person's inbox. Replies to an address on the company's Gmail aren't kept in Trig.
