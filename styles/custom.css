@@ -79,14 +79,20 @@ body {
 .dark .prose li,
 .dark .prose td,
 .dark #header p,
-.dark .sidebar-title,
-.dark .toc-item a,
-.dark #sidebar a,
-.dark #sidebar span,
-.dark #table-of-contents,
-.dark #table-of-contents a,
+.dark .sidebar-title {
+  color: var(--trig-text-muted);
+}
+
+/* Sidebar and On this page links, leaving the current page and section to Mintlify's highlight. */
+.dark #sidebar a:not([aria-current]),
+.dark #table-of-contents :not([data-active]) > a,
 .dark #table-of-contents button {
   color: var(--trig-text-muted);
+}
+
+.dark #sidebar a:not([aria-current]):hover,
+.dark #table-of-contents :not([data-active]) > a:hover {
+  color: var(--trig-text);
 }
 
 /* Typography refinements */
@@ -104,8 +110,8 @@ a:hover {
   color: var(--trig-link-hover);
 }
 
-/* Code blocks with a warm grey background in light mode and a dark one in dark mode.
-   Mintlify keeps `pre` transparent and paints the block on these wrappers. */
+/* Code blocks with a warm grey background in light mode. Mintlify keeps `pre` transparent and paints
+   the block on these wrappers. In dark mode, Mintlify's own dark code background applies. */
 .code-block {
   border-color: var(--trig-rule) !important;
 }
@@ -123,11 +129,6 @@ a:hover {
 pre code,
 pre code span {
   background-color: transparent !important;
-}
-
-/* Plain text blocks (```text or no language) read as body text instead of the theme's grey */
-.dark pre code {
-  color: var(--trig-text-muted);
 }
 
 /* Blockquotes with subtle left border */
@@ -257,8 +258,8 @@ div[class*="note"] svg {
   color: var(--trig-text) !important;
 }
 
-/* Navigation refinements */
-nav a {
+/* Navigation refinements. The current page and section keep the link color as their highlight. */
+nav a:not([aria-current]):not([data-active] > a) {
   color: var(--trig-text-muted);
 }
 
