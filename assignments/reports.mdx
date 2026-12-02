@@ -1,0 +1,126 @@
+---
+title: "Reports"
+description: "Pages Trig builds from your question, with numbers you can refresh, schedule and share"
+---
+
+A **report** is a page Trig builds for you from a question you write in plain English. Trig works out where the data lives, writes the steps that fetch it, and lays the results out as numbers, charts, tables and short write-ups. You can refresh it, put it on a schedule, filter it to one account, and share it.
+
+Use a report when you want to look at something again, such as renewal risk across your Book or what customers said on calls this month. For a one-off answer, ask Trig in the chat. For work Trig should do across accounts, such as flagging or drafting emails, write an [assignment](/assignments/assignments).
+
+<Note>
+Reports are in beta. If you can't find **Reports** under **Dashboard**, ask your Trig contact to turn them on.
+</Note>
+
+![The Reports list on the Dashboard](/images/reports/reports-list.png)
+
+## How a report works
+
+<Steps>
+  <Step title="Describe the report">
+    Go to **Dashboard › Reports** and choose **Add a report**. Describe what you want to know and what you'll do with the answer. Mention the accounts, Books, assignments or stages it's about, and the tools the data comes from.
+
+    ![The Add a report drawer](/images/reports/add-a-report.png)
+  </Step>
+  <Step title="Trig builds it">
+    Trig plans the report, gathers context about your accounts, writes the steps that read the data from each source, and lays out the page. The drawer shows each step as it happens, and the report opens when it's ready. If you close the drawer, Trig keeps building. Open the report from the link that appears, or from **Reports**.
+
+    When a report's steps read from an agent toolkit, such as Zendesk or Gong, Trig asks you to approve that access in the chat before it fetches the data. It asks again if a change to the report rewrites those steps.
+  </Step>
+  <Step title="Read and refine it">
+    The numbers come from the data Trig fetched, and each section shows when its data was last fetched. To change the report, ask the **Report Agent** in the chat panel, such as "Add a column for renewal date" or "Split this chart by plan".
+  </Step>
+  <Step title="Keep it up to date">
+    Every report fetches fresh data once a week. Choose **Update data** in **Actions** to fetch it now, or **Schedule** to change when it updates.
+  </Step>
+</Steps>
+
+![A report: the top 10 accounts by ARR, with headline numbers, a summary and a health score chart](/images/reports/report-top-accounts.png)
+
+## What you can do with a report
+
+Everything is in the **Actions** menu at the top right of the report.
+
+<Frame>
+  <img src="/images/reports/report-actions.png" alt="The Actions menu on a report" style={{ maxWidth: "480px" }} />
+</Frame>
+
+| Action | What it does |
+| --- | --- |
+| Share | Takes a snapshot of the report, copies a link to it and opens the shared page |
+| Download PDF | Saves this page, one sheet or every page as a PDF |
+| Download CSV | Saves one of the report's tables as a CSV |
+| History | Opens the report as an earlier fetch left it. It appears once the report has been fetched more than once |
+| Update data | Fetches fresh data now |
+| Schedule | Chooses the days and time Trig fetches fresh data |
+| Visibility | Chooses who can view the report: **Me** or **Everyone** in your company. Only the person who created the report can change it |
+| Delete | Removes the report and its Report Agent chat for everyone. Anyone who can view the report can delete it. You can't undo this |
+
+New reports are visible to **Everyone** in your company. Switch **Visibility** to **Me** to keep a report to yourself. A report only you can view shows **Only you** on its card.
+
+When a report covers several accounts, people or teammates, a **Showing** picker next to the title narrows the whole page to one of them.
+
+### Schedule a report
+
+Every new report updates once a week at 8:00 am, on the day of the week you created it. To change that, choose **Schedule**, pick the days and a time, then choose **Save**. Trig fetches the data again at that time on each day you picked, at most once a day. Clear every day to stop scheduled updates.
+
+<Frame>
+  <img src="/images/reports/report-schedule.png" alt="The Schedule dialog, with Monday at 8:00 am chosen" style={{ maxWidth: "480px" }} />
+</Frame>
+
+## Examples
+
+Each example shows the kind of request that builds it. Swap in your own Books, fields and tools.
+
+<AccordionGroup>
+  <Accordion title="Renewal risk for the next 120 days" icon="calendar">
+    ```text
+    Which accounts renew in the next 120 days, and which of them are at
+    risk? Score each one from seat usage, open support tickets, call
+    sentiment and invoice history, and show what drives each score.
+    I'll use this in our weekly renewal meeting to agree a save plan
+    for each at-risk account.
+    ```
+
+    ![A renewal risk report with renewing ARR, ARR at risk and a risk score chart](/images/reports/report-renewal-risk.png)
+  </Accordion>
+
+  <Accordion title="Support tickets next to usage and contract value" icon="headset">
+    ```text
+    Show our open HubSpot tickets next to each account's usage and
+    contract value. Which accounts have the most open tickets, are any
+    of them still onboarding, and where did we miss our 4-hour first
+    response target?
+    ```
+
+    ![A support report with open tickets, median first response and a weekly opened and resolved chart](/images/reports/report-support-tickets.png)
+  </Accordion>
+
+  <Accordion title="What customers said on calls this month" icon="phone">
+    ```text
+    Summarize every recorded customer call in Gong from the last 30
+    days and tie each one to its account. Pull out expansion requests,
+    renewal risks and promises our team made, and list the promises
+    that are overdue.
+    ```
+
+    ![A meeting overview report with calls analyzed, expansion requests and summaries of five calls](/images/reports/report-meeting-overviews.png)
+  </Accordion>
+
+  <Accordion title="Health of your largest accounts" icon="chart-column">
+    ```text
+    Give me a health deep dive on our 10 largest accounts by ARR. Show
+    which are healthy, at risk or on watch, the ARR in each group, and
+    the open expansion pipeline. Score health from seat usage,
+    engagement, support load and call sentiment.
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Write a request that builds a good report
+
+- **Say what you'll decide.** "So I can pick which accounts to call this week" tells Trig what to put first.
+- **Name the data.** Say which Book, assignment, field or tool the numbers come from, such as "seats purchased from Salesforce" or "tickets in Zendesk".
+- **Define your terms.** If "at risk" or "active user" has a set meaning in your team, write it out.
+- **Give a time window.** "In the last 30 days" or "renewing next quarter" keeps the numbers comparable each time the report updates.
+
+If the first version isn't right, ask the Report Agent to change it. You don't need to start again.

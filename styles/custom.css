@@ -7,6 +7,10 @@
  * - Action color: #8F8871 (secondary interactive elements)
  * - Body text: #2D3339 (warm charcoal)
  * - Background: #f7f7f7 (warm off-white)
+ *
+ * Every color that changes between light and dark mode is a variable below,
+ * with its dark mode value under `.dark`. Rules use the variables, never raw
+ * light-mode colors, so dark mode keeps near-white text and dark surfaces.
  */
 
 :root {
@@ -25,17 +29,6 @@
   /* Action color - warm taupe for secondary interactions */
   --trig-action: #8F8871;
 
-  /* Body text - warm charcoal tones */
-  --trig-text: #2D3339;
-  --trig-text-light: #4B5563;
-  --trig-text-lighter: #6B7280;
-  --trig-text-lightest: #8B9298;
-
-  /* Backgrounds - warm off-whites */
-  --trig-bg: #f7f7f7;
-  --trig-bg-dark: rgba(0, 0, 0, 0.04);
-  --trig-bg-darker: rgba(0, 0, 0, 0.08);
-
   /* Grey scale - warm neutrals */
   --trig-grey-100: #F2F2F1;
   --trig-grey-200: #E8E8E7;
@@ -48,8 +41,31 @@
   --trig-red-500: #C45D4A;
   --trig-yellow-500: #BFA757;
 
-  /* Border/rule color */
+  /* Theme-dependent colors (light mode) */
+  --trig-text: #2D3339;
+  --trig-text-muted: #4B5563;
+  --trig-link: var(--trig-blue-500);
+  --trig-link-hover: var(--trig-blue-600);
+  --trig-surface: var(--trig-grey-100);
   --trig-rule: #EDEEEC;
+  --trig-note-bg: var(--trig-blue-50);
+  --trig-tip-bg: #F0F5F1;
+  --trig-warning-bg: #FDFBF5;
+  --trig-danger-bg: #FDF2F0;
+}
+
+.dark {
+  /* Near-white text on Mintlify's dark background */
+  --trig-text: #F5F5F4;
+  --trig-text-muted: #E2E2E0;
+  --trig-link: var(--trig-blue-200);
+  --trig-link-hover: var(--trig-blue-100);
+  --trig-surface: #1C1E21;
+  --trig-rule: #34373B;
+  --trig-note-bg: #1D2730;
+  --trig-tip-bg: #1C2620;
+  --trig-warning-bg: #29261B;
+  --trig-danger-bg: #2D1F1C;
 }
 
 /* Base body styles */
@@ -57,9 +73,26 @@ body {
   color: var(--trig-text);
 }
 
-/* Subtle background tint for main content area */
-.dark body {
-  /* Preserve dark mode functionality */
+/* Page body copy, page descriptions and lists. Mintlify dims these to mid-grey in dark mode. */
+.dark .prose,
+.dark .prose p,
+.dark .prose li,
+.dark .prose td,
+.dark #header p,
+.dark .sidebar-title {
+  color: var(--trig-text-muted);
+}
+
+/* Sidebar and On this page links, leaving the current page and section to Mintlify's highlight. */
+.dark #sidebar a:not([aria-current]),
+.dark #table-of-contents :not([data-active]) > a,
+.dark #table-of-contents button {
+  color: var(--trig-text-muted);
+}
+
+.dark #sidebar a:not([aria-current]):hover,
+.dark #table-of-contents :not([data-active]) > a:hover {
+  color: var(--trig-text);
 }
 
 /* Typography refinements */
@@ -70,28 +103,38 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Links use the muted blue */
 a {
-  color: var(--trig-blue-500);
+  color: var(--trig-link);
 }
 
 a:hover {
-  color: var(--trig-blue-600);
+  color: var(--trig-link-hover);
 }
 
-/* Code blocks with warm grey background */
-pre {
-  background-color: var(--trig-grey-100) !important;
-  border: 1px solid var(--trig-rule);
+/* Code blocks with a warm grey background in light mode. Mintlify keeps `pre` transparent and paints
+   the block on these wrappers. In dark mode, Mintlify's own dark code background applies. */
+.code-block {
+  border-color: var(--trig-rule) !important;
 }
 
-code {
-  background-color: var(--trig-grey-100);
+.code-block-background {
+  background-color: var(--trig-surface) !important;
+}
+
+/* Inline code only. Code inside a block takes the block's background and its theme's text colors. */
+:not(pre) > code {
+  background-color: var(--trig-surface);
   color: var(--trig-text);
+}
+
+pre code,
+pre code span {
+  background-color: transparent !important;
 }
 
 /* Blockquotes with subtle left border */
 blockquote {
   border-left-color: var(--trig-blue-300);
-  color: var(--trig-text-light);
+  color: var(--trig-text-muted);
 }
 
 /* Tables with warm styling */
@@ -100,20 +143,20 @@ table {
 }
 
 th {
-  background-color: var(--trig-grey-100);
+  background-color: var(--trig-surface);
   color: var(--trig-text);
 }
 
 /* Callout/card refinements - light backgrounds per design system */
 /* Design system rule: Never use outline-only containers or dark backgrounds */
-/* Use light background fills instead */
+/* Use light background fills instead; dark mode uses the same hue at low lightness */
 
 /* Note callouts - info style */
 /* Design system: Light background fill with subtle left border accent */
 /* Border radius: rounded-md (6px) to match Card component pattern */
 [class*="note"], [class*="Note"],
 .callout, [class*="callout"] {
-  background-color: var(--trig-blue-50) !important;
+  background-color: var(--trig-note-bg) !important;
   border: none !important;
   border-left: 3px solid var(--trig-blue-500) !important;
   border-radius: 6px !important;
@@ -138,7 +181,7 @@ aside[class*="Note"],
 aside[class*="note"],
 div[class*="Note"],
 div[class*="note"] {
-  background-color: var(--trig-blue-50) !important;
+  background-color: var(--trig-note-bg) !important;
   border: none !important;
   border-left: 3px solid var(--trig-blue-500) !important;
   border-radius: 6px !important;
@@ -173,7 +216,7 @@ div[class*="note"] svg {
 
 /* Tip callouts - success style */
 [class*="tip"], [class*="Tip"] {
-  background-color: #F0F5F1 !important;
+  background-color: var(--trig-tip-bg) !important;
   border: none !important;
   border-left: 3px solid var(--trig-green-500) !important;
   border-radius: 6px !important;
@@ -187,7 +230,7 @@ div[class*="note"] svg {
 
 /* Warning callouts */
 [class*="warning"], [class*="Warning"] {
-  background-color: #FDFBF5 !important;
+  background-color: var(--trig-warning-bg) !important;
   border: none !important;
   border-left: 3px solid var(--trig-yellow-500) !important;
   border-radius: 6px !important;
@@ -202,7 +245,7 @@ div[class*="note"] svg {
 /* Error/danger callouts */
 [class*="error"], [class*="Error"],
 [class*="danger"], [class*="Danger"] {
-  background-color: #FDF2F0 !important;
+  background-color: var(--trig-danger-bg) !important;
   border: none !important;
   border-left: 3px solid var(--trig-red-500) !important;
   border-radius: 6px !important;
@@ -215,13 +258,13 @@ div[class*="note"] svg {
   color: var(--trig-text) !important;
 }
 
-/* Navigation refinements */
-nav a {
-  color: var(--trig-text-light);
+/* Navigation refinements. The current page and section keep the link color as their highlight. */
+nav a:not([aria-current]):not([data-active] > a) {
+  color: var(--trig-text-muted);
 }
 
 nav a:hover {
-  color: var(--trig-blue-500);
+  color: var(--trig-link);
 }
 
 /* Buttons - action color for secondary */
