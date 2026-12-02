@@ -7,12 +7,19 @@ A shared address is an address a team uses together, such as `sales@yourcompany.
 
 Trig sends as the shared address through one person's Gmail. That person's Gmail must be allowed to send as the address. Everyone else just approves emails in Trig, so nobody else sets anything up in Gmail.
 
+For how queues, approval and sending work in general, see [Email queue](/assignments/email-queue).
+
+<Note>
+Shared addresses are in early access. Email support@trig.ai to turn them on for your workspace.
+</Note>
+
 ## Before you start
 
 You need:
 
 - A Google Group, or another address your Google Workspace delivers, such as `sales@yourcompany.com`.
 - A Gmail account connected to Trig in **Your emails**. An admin can use the company's Gmail instead.
+- For replies to show in Trig, that Gmail's owner must be a member of the group and get its emails in their inbox.
 
 ## Let the group take email from customers
 
@@ -24,6 +31,11 @@ Customers reply to the shared address, so the group has to accept email from peo
   </Step>
   <Step title="Let anyone post">
     Under **Who can post**, choose **Anyone on the web**. If outside senders can't post, their replies bounce.
+
+    If the option is missing, a Google Workspace admin has to allow it. In the [Admin console](https://admin.google.com), go to **Apps → Google Workspace → Groups for Business → Sharing settings** and turn on **Group owners can allow incoming email from outside the organization**.
+  </Step>
+  <Step title="Make sure members get the emails">
+    Under **Members**, check the person whose Gmail sends for the group has delivery set to **Each email**. Trig reads replies from their inbox.
   </Step>
   <Step title="Optional: turn on Collaborative Inbox">
     Under **Enable additional Google Groups features**, choose **Collaborative Inbox**. Your team can then assign replies and mark them resolved in Google Groups.
@@ -69,3 +81,14 @@ On an assignment, an email action has a **Send from** choice. Pick the shared ad
 Customers reply to the shared address, so the group's members get the replies. Trig also keeps each reply on the email it answers, in the shared address's queue. Replies from people in your workspace aren't kept as customer replies.
 
 Trig keeps replies only when the address sends from a person's Gmail, because it reads that person's inbox. Replies to an address on the company's Gmail aren't kept in Trig.
+
+Some groups rewrite the sender of a message to the group's own address, so it passes the recipient's spam checks. Trig then finds the customer from the reply's Reply-To.
+
+## Good to know
+
+- **Gmail's limits are one person's limits.** Every email from the shared address goes out through one Gmail account, and counts towards that account's daily sending limit.
+- **Emails go out from that person's Gmail.** They appear in its Sent folder, not in the group.
+- **If that Gmail disconnects,** the address can't send. Its queue says so, and its emails wait. Someone whose Gmail can send as the address can add it again from **All emails**.
+- **Anyone on the web can post to the group.** That's what lets customers reply, and it also lets spam in. Google Groups' spam moderation catches most of it.
+- **Removing the address** moves its waiting emails to the company queue, which only admins approve. Email actions that sent from it skip their emails until someone picks a new sender.
+- **Group members aren't synced.** Anyone in your Trig workspace can approve a shared address's emails, whether or not they're in the group.
