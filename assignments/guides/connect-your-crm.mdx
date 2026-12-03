@@ -21,9 +21,9 @@ Connect with a dedicated integration user rather than a real person's account. T
 
 ### Before you connect Salesforce
 
-- The user you connect with needs read access to Accounts and to every field you want to import. Their profile and permission set decide what Trig can see.
-- A sandbox is a separate connection from production. To connect a sandbox, or to sign in through your My Domain URL, ask your Trig contact to set the login URL for your workspace first.
-- Trig's syncs use your Salesforce API quota. If other integrations use a lot of it, keep an eye on it during the first import.
+- The user you connect with needs read access to Accounts, Contacts and every field you want to import. Their profile and permission set decide what Trig can see.
+- A workspace connects to one Salesforce org. To connect a sandbox, or if your org blocks sign-in at login.salesforce.com and uses its My Domain URL, ask your Trig contact to set the login URL for your workspace first. Moving from a sandbox to production means reconnecting.
+- Trig's syncs use your Salesforce API quota. If other integrations use a lot of it, keep an eye on the quota during the first import.
 
 ## Connect it
 
@@ -84,7 +84,7 @@ You can't start a sync yourself. Ask your Trig contact if you need one sooner.
 
 The import only reads. Trig changes your CRM only when an assignment does it through the CRM's agent toolkit, with the tools you allowed. See [Connect agent toolkits](/assignments/guides/connect-agent-toolkits).
 
-To stop assignments changing records, open the CRM's toolkit on **Settings › Integrations** and switch off the tools that update or delete records. See [Choose which tools it allows](/assignments/guides/connect-agent-toolkits#choose-which-tools-it-allows).
+To stop assignments changing records, open the CRM's toolkit on **Settings › Integrations** and switch off the tools that update or delete records. Do this on the workspace connection and on every personal one. Each person switches off the tools on their own connection. See [Choose which tools it allows](/assignments/guides/connect-agent-toolkits#choose-which-tools-it-allows).
 
 ## Troubleshooting
 
