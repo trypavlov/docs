@@ -123,6 +123,7 @@
               "assignments/metrics",
               "assignments/assignments",
               "assignments/needs-you",
+              "assignments/email-queue",
               "assignments/reports",
               "assignments/ask-trig"
             ]
@@ -135,6 +136,7 @@
               "assignments/guides/build-a-book",
               "assignments/guides/write-an-assignment",
               "assignments/guides/review-results",
+              "assignments/guides/set-up-a-shared-email-address",
               "assignments/guides/fix-an-assignment"
             ]
           },

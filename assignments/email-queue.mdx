@@ -1,0 +1,76 @@
+---
+title: "Email queue"
+description: "How assignment emails wait for approval, who they come from and how they go out"
+---
+
+When an assignment has an email action, Trig writes an email for each account it acts on. Every email waits in a queue until someone approves it. Nothing goes to a customer until it's approved.
+
+## Where emails wait
+
+Emails sit in one of three kinds of queue, all under **Emails** in the side navigation.
+
+| Queue | What's in it | Who approves |
+| --- | --- | --- |
+| **Your emails** | Emails written to send from you | You |
+| **All emails** | The company queue: emails from addresses nobody has connected their own Gmail for, plus every shared address's emails | Admins approve the company's emails. Anyone can approve a shared address's emails |
+| A shared address, such as **Sales emails** | Emails from that shared address | Anyone in your workspace |
+
+Each queue has a send log below it, with every email that went out or failed, most recent first.
+
+## Who an email is from
+
+An email action sends from a person or from a shared address. You choose this with **Send from** on the action.
+
+- **A person.** When the assignment gives its work to account owners, each email is from the account's owner. Otherwise it's from the assignment's creator.
+- **A shared address.** Every email is from a team address such as `sales@yourcompany.com`. See [Set up a shared email address](/assignments/guides/set-up-a-shared-email-address).
+
+Changing who an action's emails come from takes back its approval, so approve the action again.
+
+## How an email goes out
+
+Trig sends every email through Gmail, from the first of these that can send it:
+
+1. **The person's own Gmail**, when they've connected it in **Your emails**.
+2. **The Gmail a shared address is on**, for a shared address's emails.
+3. **The company's Gmail**, when the address is one of its aliases. It sends as the person and BCCs them, so they still see what went out in their inbox.
+
+When none of these can send an email, it stays in the queue and Trig raises it in [Needs you](/assignments/needs-you). Connecting the person's Gmail, or adding their address as an alias of the company's Gmail, lets it go out.
+
+## Review and approve
+
+Each queue shows its emails as a table or a grid. Open an email to read it with the account's context, such as why the assignment picked the account and how its metrics have moved.
+
+- **Edit** the recipients, subject or body before it goes.
+- **Delete** an email you don't want to send.
+- **Focus** steps through the emails one at a time.
+- **Approve and send all** sends every waiting email in the queue, up to 200 at a time.
+
+### Statuses
+
+| Status | Meaning |
+| --- | --- |
+| **Waiting** | Written and waiting for approval |
+| **Sending** | Approved and on its way to Gmail |
+| **Sent** | Gmail accepted it |
+| **Failed** | Gmail refused it. The email shows why, and you can send it again |
+| **May have been sent** | Trig lost contact with Gmail mid-send. Check the sender's Sent folder before you send it again |
+
+## Replies
+
+When a customer replies to an email Trig sent from a person's Gmail, Trig keeps the reply with the email it answers. **Draft an answer** writes a reply for you to check and send. Replies from people in your workspace aren't kept as customer replies.
+
+## Configure
+
+**Your emails → Configure** holds your **Signature**. Every email from you ends with it. **Sync from Gmail** copies your Gmail signature.
+
+Admins have **All emails → Configure**:
+
+- **The company's Gmail** sends emails from addresses nobody has connected their own Gmail for, as an alias. Add aliases in Gmail first, then click **Refresh addresses**.
+- **Email writing** sets the content guidelines and example emails every email Trig writes for a person follows.
+- The list of people who've connected their own Gmail.
+
+## Good to know
+
+- Gmail's daily sending limits apply to each Gmail account. A Google Workspace account can send about 2,000 emails a day. When a Gmail hits its limit, its emails fail with that reason, and you can send them again the next day.
+- An email goes out from Gmail like any email you write, so it appears in that Gmail's Sent folder.
+- If a person disconnects their Gmail, their emails wait until they connect it again, or until the company's Gmail can send as them.
