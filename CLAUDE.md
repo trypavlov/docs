@@ -7,13 +7,13 @@ This guide ensures all documentation speaks in Trig's voice and follows the Trig
 Customers read these pages at docs.trig.ai, and the Trig Agent answers their questions from the pages under `assignments/`.
 
 - Mintlify publishes `main` to docs.trig.ai as soon as a pull request merges. There's no staging. Merge a pull request that describes a feature after the feature reaches customers: after its pavlov pull request deploys and its feature flag is on for them.
-- Preview with `mint dev`. Before you open a pull request, run `mint validate` and `mint broken-links`. `main` has 9 known broken links, all on Classic pages.
+- Preview with `mint dev`. Before you open a pull request, run `mint validate` and `mint broken-links`. The broken links already on `main` are all on Classic pages.
 - `docs.json` holds two products. Classic comes first and is the default. Assignments pages live under `assignments/`. A new page needs an entry in `docs.json`.
 - The Trig Agent's `search_trig_docs` tool (`backend/pavlov_site/pavlov/trig_agent/tools/function_tools/search_trig_docs.py` in trypavlov/pavlov) keeps only sections from pages under `assignments/`. Put everything an assignments customer needs there, even when a Classic page already says it.
 - Search returns sections one at a time. Name the thing in each heading and in its first sentence, and don't rely on an earlier section.
 - When customers ask something a page doesn't answer, add the question and its answer to that page's common questions.
 - Names come from `docs/product-glossary.md` in trypavlov/pavlov. `assignments/glossary.mdx` uses the same names.
-- Check every claim against pavlov's `main`, or the feature branch the page describes. Link the pavlov pull requests in the description, use the author's branch prefix (`ron/<ticket>-docs`), and put the Linear ID in the title.
+- Check every claim against pavlov's `main`, or the feature branch the page describes. Link the pavlov pull requests in the description, name the branch after the pavlov branch plus `-docs` (for example `ron/levels-docs`), and put the Linear ID or issue identifier in the title.
 
 ## Design System
 
