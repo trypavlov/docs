@@ -19,6 +19,12 @@ Trig imports **accounts** and their fields. It doesn't import contacts.
 Connect with a dedicated integration user rather than a real person's account. The connection then keeps working when someone leaves or changes role.
 </Tip>
 
+### Before you connect Salesforce
+
+- The user you connect with needs read access to Accounts and to every field you want to import. Their profile and permission set decide what Trig can see.
+- A sandbox is a separate connection from production. To connect a sandbox, or to sign in through your My Domain URL, ask your Trig contact to set the login URL for your workspace first.
+- Trig's syncs use your Salesforce API quota. If other integrations use a lot of it, keep an eye on it during the first import.
+
 ## Connect it
 
 <Steps>
@@ -77,6 +83,8 @@ You can't start a sync yourself. Ask your Trig contact if you need one sooner.
 ## What Trig writes back
 
 The import only reads. Trig changes your CRM only when an assignment does it through the CRM's agent toolkit, with the tools you allowed. See [Connect agent toolkits](/assignments/guides/connect-agent-toolkits).
+
+To stop assignments changing records, open the CRM's toolkit on **Settings › Integrations** and switch off the tools that update or delete records. See [Choose which tools it allows](/assignments/guides/connect-agent-toolkits#choose-which-tools-it-allows).
 
 ## Troubleshooting
 
